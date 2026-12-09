@@ -1,0 +1,13 @@
+term_zh,term_en,definition,boundary,source_anchor,status,origin
+"对照实验","controlled experiment","设置对照组与实验组以比较处理效应的实验设计","仅用于存在明确对照组的实验描述","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"随机化","randomization","按随机机制把实验单元分配到各组","不等同于随意分配或按序分组","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"双盲","double-blind","受试者与研究者均不知分组信息的试验设计","不适用于无法设盲的干预研究","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"显著性水平","significance level","预先设定的拒绝原假设的阈值 alpha","不是效应大小，也不是结果重要性的度量","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"置信区间","confidence interval","按给定置信水平给出的参数区间估计","不可解释为参数落在区间内的概率","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"p 值","p-value","原假设成立时观察到当前或更极端数据的概率","不是原假设为真的概率，也不代表效应量","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"效应量","effect size","量化处理效应大小的标准化或非标准化指标","与统计显著性不同，需报告所用指标类型","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"异质性","heterogeneity","多项研究效应量之间超出抽样误差的差异","不等于研究质量差异","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"偏倚","bias","系统性地使估计偏离真值的因素","不等同于随机误差或精确度不足","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"系统综述","systematic review","按预设方案系统检索、筛选并综合证据的综述","与叙述性综述、范围综述不同","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"元分析","meta-analysis","用统计方法合并多个研究效应量的定量综合","需说明固定/随机效应模型选择依据","公共通用术语（非案例材料）","pending_evidence","seed_example"
+"同行评审","peer review","由同领域专家对稿件质量进行的评审","不等同于编辑决定或已发表保证","公共通用术语（非案例材料）","pending_evidence","seed_example"
