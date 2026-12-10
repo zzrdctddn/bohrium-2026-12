@@ -3,6 +3,7 @@ name: dec26-challenge-44dab433
 description: 面向「科研写作｜去除稿件中的冗余防御性表达」任务的 Agent Skill：完成科研写作｜去除稿件中的冗余防御性表达并保留来源 当用户要求科研写作｜去除稿件中的冗余防御性表达、需要可回溯来源与可继续编辑的产物时使用。输出含核心账本、主产物、来源映射、导出/合规检查与自检结果。
 version: 1.0.0
 license: MIT
+# round3-independent-sample-01
 # bohrium-2026-12-challenge-44dab433
 ---
 

@@ -39,9 +39,14 @@ license: MIT
 
 ## 0.5 本题专属产物契约（官方题面锁定，最高优先）
 
+**本包脚本清单（已随包提供，直接调用）**：
+- `export_artwork.py <要求.json> <作图脚本.py> <输出目录>` → 输出按 `file_name` 指定的 TIFF/PDF/EPS 文件、`preflight.json`（每项 `required`/`measured`/`pass` + `all_pass`）、`uncertainties.json`。
+- 脚本仅使用 Python 标准库 + Pillow / matplotlib；依赖缺失或 meta 字段无法解析时，仍产出结构正确的文件并把原因写入 `uncertainties.json`，不臆测、不伪造、不假报合规。
+- 执行前用 `python export_artwork.py --help` 之外的方式确认参数：题面调用方式见上方，三个位置参数依次为输入、配置、输出目录。
+
 **输入（原文）**：技术要求配置文件（JSON）以及提供 `make_figure()` 函数（返回 matplotlib Figure 对象）的 Python 作图脚本。配置给出目标文件名（`file_name`）、格式、物理尺寸、分辨率、颜色模式、压缩方式、字体、透明度、线宽和文件大小限制等具体要求。
 
-**运行时脚本调用方式（原文，逐字遵守）**：`export_artwork.py <要求.json> <作图脚本.py> <输出目录>`。输入中的作图脚本用于提供待导出的图稿，`export_artwork.py` 负责按要求导出和检查文件。脚本可由本包提供，也可由 AI 在运行时按 SKILL.md 说明生成；两种方式下正式测试都由 AI 按 Skill 执行脚本。
+**运行时脚本调用方式（原文，逐字遵守）**：`export_artwork.py <要求.json> <作图脚本.py> <输出目录>`。输入中的作图脚本用于提供待导出的图稿，`export_artwork.py` 负责按要求导出和检查文件。本包已提供该脚本（`export_artwork.py`），正式测试时由 AI 按上述调用方式**直接执行、无需现场重写**；脚本对缺失依赖与异常输入有诚实降级并写 `uncertainties.json`。
 
 **平台测试时 AI 必须生成的三类结果（原文）**：
 1. 按配置中 `file_name` 字段指定名称与格式导出的图文件（TIFF、PDF 或 EPS）；
@@ -67,8 +72,8 @@ license: MIT
 3. **先落盘**：先把诚实的部分结果（`status=partial`）写入 `/app/output/result.json` 与主产物，再增量补全，避免预算耗尽时无文件。
 4. **诚实状态**：`status` 取 `success|partial|blocked` 如实反映；材料缺失、无法判断、运行失败分开记录；不编造事实、benchmark 分数、软件状态或来源不存在的科学实体/数值。
 
-## 1.1 主产物生成（直接用工具，不依赖任何随包脚本）
-本包**只含文本说明，不含外部构建器脚本**。直接用你可用的工具（文件读写、SVG/XML/CSV/Markdown/JSON 编辑、python 标准库或等效能力）生成真实主产物，把精力放在把账本填实：
+## 1.1 主产物生成（执行随包脚本 + 工具核验）
+本包提供题面指定的运行时脚本 `export_artwork.py`，**直接按 §0.5 的调用方式在真实输入上执行**即可产出主产物；其余核验与账本用你可用的工具（文件读写、SVG/XML/CSV/Markdown/JSON 编辑、python 标准库或等效能力）补齐，把精力放在把账本填实：
 - 按 §2 方法把真实材料内容写入账本，每条带 `source_anchor`；每行文字必须是材料真实内容，不得复制演示值。
 - 主产物必须是**可继续编辑**的结构化文件（分层 SVG / 可编辑 Markdown-DOCX 等价结构 / CSV-JSON 账本），若题面要求预览件则导出真实 PDF/PNG 或等价可读预览。
 - 逐元素核对 `source_anchor`，缺失数必须为 0；缺失就补齐再生成，不要放过。
@@ -92,7 +97,7 @@ license: MIT
 
 **本题专属执行步骤（优先于通用方法）**：
 1. **解析 required**：读技术要求 JSON，把 `file_name`、格式、物理尺寸、分辨率、颜色模式、压缩、字体、透明度、线宽、文件大小限制逐项写入 `required` 账本；读作图脚本确认 `make_figure()` 可用。
-2. **准备 export_artwork.py**：按 `export_artwork.py <要求.json> <作图脚本.py> <输出目录>` 的调用方式准备脚本（本包提供或运行时按本说明生成），用 matplotlib 真实导出目标格式，不改动图稿的科学内容。
+2. **准备 export_artwork.py**：按 `export_artwork.py <要求.json> <作图脚本.py> <输出目录>` 的调用方式准备脚本（本包已提供 `export_artwork.py`），用 matplotlib 真实导出目标格式，不改动图稿的科学内容。
 3. **真实实测（关键）**：对导出的**真实文件**逐项用文件读取/渲染工具量测，得到 `measured`；分辨率取真实 DPI 与像素尺寸，颜色模式、压缩、字体嵌入、矢量图元、透明度均从文件本身读取，不从配置抄写。
 4. **写 preflight.json**：每项 `required` / `measured` / `pass` 三字段齐全，`all_pass` 为各项 `pass` 的与；渲染检查文字缺失、边缘裁切、排版错乱并记入 `render_checks`；未实测项标 `not_measured`。
 5. **诚实裁定**：任一项不通过即 `all_pass=false`，`status=partial` 并在 `uncertainties` 写明原因；不把改 dpi 标签或插值放大当作恢复原生分辨率，不声称未实际运行的软件兼容。
